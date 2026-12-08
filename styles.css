@@ -1156,10 +1156,28 @@ section {
 }
 
 @media (min-width: 900px) {
+  .panel {
+    padding: clamp(14px, 2vw, 24px);
+  }
+
+  .panel-card {
+    width: min(1240px, 95vw);
+    max-height: 92dvh;
+  }
+
   .panel-view {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
-    gap: clamp(20px, 3vw, 38px);
-    align-items: start;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(20px, 3vw, 40px);
+    align-items: center;
+    padding: clamp(24px, 3vw, 44px);
+  }
+
+  .pv-text {
+    align-content: center;
+  }
+
+  .pv-main {
+    max-height: 56vh;
   }
 
   .pv-idea {
