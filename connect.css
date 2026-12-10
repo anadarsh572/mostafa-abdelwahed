@@ -115,3 +115,15 @@
   .cx-input { height: 48px; }
   .cx-btn { height: 48px; }
 }
+
+/* desktop: head on one side, card on the other, both inside the site's .wrap */
+@media (min-width: 900px) {
+  .connect .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+  }
+  .connect .section-head { margin-block-end: 0; }
+  .cx-card { width: 100%; margin-inline: 0; }
+}
