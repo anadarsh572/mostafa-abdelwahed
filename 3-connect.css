@@ -1,0 +1,117 @@
+/* Connect section — glass contact card, built on the site's own tokens. */
+.connect { padding-block: clamp(40px, 8vw, 80px); }
+
+.cx-card {
+  position: relative;
+  width: min(560px, 100%);
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 34px);
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
+    rgba(6, 13, 12, 0.72);
+  backdrop-filter: blur(24px) saturate(130%);
+  -webkit-backdrop-filter: blur(24px) saturate(130%);
+  box-shadow: var(--shadow), 0 0 90px -40px rgba(47, 227, 176, 0.75);
+}
+
+.cx-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 14%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-2), transparent);
+}
+
+.cx-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+.cx-eyebrow {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mint);
+}
+
+.cx-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 12px 2px rgba(47, 227, 176, 0.45);
+}
+
+.cx-label {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  margin-block: 16px 7px;
+  font-size: 13px; font-weight: 600; color: #cfe6df;
+}
+
+.cx-hint { font-size: 12px; font-weight: 500; color: var(--mint); text-decoration: none; }
+.cx-hint:hover { text-decoration: underline; }
+
+.cx-field { position: relative; }
+
+.cx-field svg {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 15px;
+  transform: translateY(-50%);
+  width: 17px; height: 17px;
+  color: #5f7d76;
+  pointer-events: none;
+}
+.cx-field:focus-within svg { color: var(--mint); }
+
+.cx-input, .cx-textarea {
+  width: 100%;
+  font: inherit;
+  font-family: var(--font-ar);
+  font-size: 14.5px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding-inline: 42px 14px;
+  transition: border-color .18s, box-shadow .18s, background .18s;
+}
+.cx-input { height: 52px; }
+.cx-textarea { min-height: 96px; padding-block: 13px; padding-inline: 14px; line-height: 1.6; resize: vertical; }
+.cx-input::placeholder, .cx-textarea::placeholder { color: #6b8a83; }
+.cx-input:focus, .cx-textarea:focus {
+  outline: none;
+  border-color: var(--mint);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 3px rgba(47, 227, 176, 0.16);
+}
+
+.cx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 52px; margin-block-start: 18px;
+  font: inherit; font-family: var(--font-ar); font-size: 15px; font-weight: 700;
+  color: #04120e;
+  background: linear-gradient(135deg, var(--mint-soft), var(--mint) 55%, #21c9a2);
+  border: 0; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 14px 34px -14px rgba(47, 227, 176, 0.75);
+  transition: transform .25s, box-shadow .25s;
+}
+.cx-btn:hover { transform: translateY(-2px); box-shadow: 0 20px 44px -16px rgba(47, 227, 176, 0.9); }
+.cx-btn:active { transform: translateY(0); }
+.cx-btn:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.cx-btn svg { width: 16px; height: 16px; }
+[dir="rtl"] .cx-btn svg { transform: scaleX(-1); }
+
+.cx-note {
+  margin-block-start: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(47, 227, 176, 0.16);
+  background: rgba(47, 227, 176, 0.08);
+  font-size: 12.5px; line-height: 1.6; color: var(--mint-soft);
+  text-align: center;
+}
+.cx-note[hidden] { display: none; }
+
+@media (max-width: 520px) {
+  .cx-card { border-radius: 22px; }
+  .cx-input { height: 48px; }
+  .cx-btn { height: 48px; }
+}
