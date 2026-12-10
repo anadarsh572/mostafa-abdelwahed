@@ -51,7 +51,23 @@
 
   var main = document.querySelector("main");
   var footer = document.querySelector("footer");
-  if (main) main.insertBefore(section, footer || null);
+  if (main) {
+    if (footer && footer.parentElement === main) main.insertBefore(section, footer);
+    else main.appendChild(section);
+  } else {
+    document.body.appendChild(section);
+  }
+
+  /* keep input placeholders in step with the site's language toggle */
+  var syncPlaceholders = function () {
+    var l = document.documentElement.lang === "en" ? "en" : "ar";
+    document.querySelectorAll("[data-ph-" + l + "]").forEach(function (el) {
+      el.placeholder = el.getAttribute("data-ph-" + l);
+    });
+  };
+  syncPlaceholders();
+  new MutationObserver(syncPlaceholders)
+    .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
   var form = document.getElementById("cxForm");
   var note = document.getElementById("cxNote");
