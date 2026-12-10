@@ -39,9 +39,14 @@
     + '    <div class="cx-field">'
     + '      <textarea class="cx-textarea" id="cxMessage" name="message" rows="3" placeholder="' + t("اكتبلي سطرين عن اللي محتاجه…", "A couple of lines about what you need…") + '" data-ph-ar="اكتبلي سطرين عن اللي محتاجه…" data-ph-en="A couple of lines about what you need…"></textarea>'
     + '    </div>'
-    + '    <button class="cx-btn" type="submit"><span data-ar="ابعت على واتساب" data-en="Send on WhatsApp">' + t("ابعت على واتساب", "Send on WhatsApp") + '</span>'
-    + '      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>'
-    + '    </button>'
+    + '    <div class="cx-actions">'
+    + '      <button class="cx-btn" type="submit"><span data-ar="ابعت على واتساب" data-en="Send on WhatsApp">' + t("ابعت على واتساب", "Send on WhatsApp") + '</span>'
+    + '        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>'
+    + '      </button>'
+    + '      <button class="cx-btn cx-btn-ghost" type="button" id="cxMail"><span data-ar="ابعت إيميل" data-en="Send an email">' + t("ابعت إيميل", "Send an email") + '</span>'
+    + '        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
+    + '      </button>'
+    + '    </div>'
     + '    <p class="cx-note" id="cxNote" role="status" aria-live="polite" hidden'
     + '       data-ar="فتحنا واتساب ورسالتك جاهزة. ابعت من هناك وهرد عليك في خلال ٢٤ ساعة."'
     + '       data-en="WhatsApp is open with your message. Send it there and I will reply within 24 hours.">'
@@ -71,8 +76,7 @@
 
   var form = document.getElementById("cxForm");
   var note = document.getElementById("cxNote");
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
+  var readForm = function () {
     var isAr = document.documentElement.lang !== "en";
     var name = (document.getElementById("cxName").value || "").trim();
     var email = (document.getElementById("cxEmail").value || "").trim();
@@ -83,7 +87,32 @@
     if (msg) lines.push("", msg);
     var text = lines.length ? lines.join("\n")
       : (isAr ? "مرحباً، عايز أتكلم عن مشروع." : "Hi, I'd like to talk about a project.");
-    window.open("https://wa.me/201021078327?text=" + encodeURIComponent(text), "_blank", "noopener");
-    if (note) note.hidden = false;
+    var subject = isAr ? "رسالة من الموقع" : "Message from the site";
+    if (name) subject += " - " + name;
+    return { isAr: isAr, text: text, subject: subject };
+  };
+
+  var showNote = function (isAr, channel) {
+    if (!note) return;
+    note.textContent = channel === "email"
+      ? (isAr ? "فتحنا تطبيق الإيميل ورسالتك جاهزة. ابعت من هناك وهرد عليك في خلال ٢٤ ساعة."
+              : "Your email app is open with the message. Send it there and I will reply within 24 hours.")
+      : (isAr ? "فتحنا واتساب ورسالتك جاهزة. ابعت من هناك وهرد عليك في خلال ٢٤ ساعة."
+              : "WhatsApp is open with your message. Send it there and I will reply within 24 hours.");
+    note.hidden = false;
+  };
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = readForm();
+    window.open("https://wa.me/201021078327?text=" + encodeURIComponent(f.text), "_blank", "noopener");
+    showNote(f.isAr, "whatsapp");
+  });
+
+  var mailBtn = document.getElementById("cxMail");
+  if (mailBtn) mailBtn.addEventListener("click", function () {
+    var f = readForm();
+    window.location.href = "mailto:anadarsh572@gmail.com?subject=" + encodeURIComponent(f.subject) + "&body=" + encodeURIComponent(f.text);
+    showNote(f.isAr, "email");
   });
 })();
