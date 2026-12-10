@@ -99,6 +99,20 @@
 .cx-btn svg { width: 16px; height: 16px; }
 [dir="rtl"] .cx-btn svg { transform: scaleX(-1); }
 
+.cx-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 18px; }
+.cx-actions .cx-btn { flex: 1 1 200px; width: auto; margin-block-start: 0; }
+.cx-btn-ghost {
+  color: var(--mint);
+  background: rgba(47, 227, 176, 0.06);
+  border: 1px solid rgba(47, 227, 176, 0.4);
+  box-shadow: none;
+}
+.cx-btn-ghost:hover {
+  background: rgba(47, 227, 176, 0.13);
+  border-color: rgba(47, 227, 176, 0.65);
+  box-shadow: 0 14px 30px -18px rgba(47, 227, 176, 0.8);
+}
+
 .cx-note {
   margin-block-start: 12px;
   padding: 10px 14px;
